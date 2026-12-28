@@ -1,53 +1,58 @@
-'use client';
-
+import { education } from '@/data/education';
 import { experience } from '@/data/experience';
+import { publications } from '@/data/publications';
 
 export default function Experience() {
   return (
-    <section id="experience" className="section border-t border-[var(--line)]">
-      <div className="container-max">
-        <div className="section-header max-w-4xl">
-          <div>
-            <p className="section-kicker">experience</p>
-            <h2 className="section-title mt-4">Real systems, real scale</h2>
-          </div>
-        </div>
-
-        <div className="grid gap-8">
-          {experience.map((job) => (
-            <article
-              key={job.id}
-              className="grid gap-8 border-t border-[var(--line)] pt-8 lg:grid-cols-[18rem_minmax(0,1fr)]"
-            >
-              <div>
-                <h3 className="card-title text-2xl font-semibold text-[var(--ink)]">{job.position}</h3>
-                <p className="mt-2 text-[var(--accent)]">{job.company}</p>
-                <p className="mt-4 text-sm text-[var(--dim)]">
-                  {job.startDate} - {job.endDate}
-                </p>
-              </div>
-
-              <div>
-                <ul className="grid gap-4">
-                  {job.description.slice(0, 6).map((item) => (
-                    <li key={item} className="grid grid-cols-[1.25rem_minmax(0,1fr)] gap-3 text-[var(--muted)]">
-                      <span className="list-marker">&gt;</span>
-                      <span className="leading-7">{item}</span>
-                    </li>
+    <section id="experience" className="section wrap">
+      <h2>Experience</h2>
+      <div className="timeline">
+        {experience.map((job) => (
+          <article key={job.id}>
+            <p className="dates">
+              {job.startDate} to {job.endDate === 'Present' ? 'present' : job.endDate}
+            </p>
+            <div>
+              <h3>{job.position}</h3>
+              <p className="org">{job.company}</p>
+              {job.description.length > 0 && (
+                <ul>
+                  {job.description.map((item) => (
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
+              )}
+              {job.technologies.length > 0 && <p className="tech">{job.technologies.join(', ')}</p>}
+            </div>
+          </article>
+        ))}
+      </div>
 
-                <div className="mt-8 flex flex-wrap gap-2">
-                  {job.technologies.map((tech) => (
-                    <span key={tech} className="card-chip px-3 py-1">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+      <h2 className="sub">Education and research</h2>
+      <div className="timeline">
+        {education.map((item) => (
+          <article key={item.id}>
+            <p className="dates">
+              {item.startDate} to {item.endDate}
+            </p>
+            <div>
+              <h3>
+                {item.degree} {item.field}
+              </h3>
+              <p className="org">{item.school}</p>
+              <p className="tech">GPA {item.gpa}</p>
+            </div>
+          </article>
+        ))}
+        {publications.map((item) => (
+          <article key={item.id}>
+            <p className="dates">{item.date}</p>
+            <div>
+              <h3>{item.title}</h3>
+              <p className="org">Published in {item.venue}, volume 10, issue 10</p>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

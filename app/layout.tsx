@@ -1,50 +1,33 @@
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import '@fontsource-variable/schibsted-grotesk/wght.css';
+import '@fontsource/commit-mono/400.css';
 import './globals.css';
 import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import { totalMerged, totalRepos } from '@/data/contributions';
 
-const inter = Inter({ subsets: ['latin'] });
+const title = 'Pradeep Ramola, software and AI engineer';
+const description = `Full-stack and AI engineer with ${totalMerged} pull requests merged across ${totalRepos} open source projects, including Azure, VS Code, PyTorch and Adobe repositories.`;
 
 export const metadata: Metadata = {
-  title: 'Pradeep Ramola - Software Engineer',
-  description:
-    'Full-stack software engineer and MS Computer Science student at UB building production systems and applied AI projects',
-  keywords: [
-    'Pradeep Ramola',
-    'Software Engineer',
-    'Full Stack Engineer',
-    'AI Engineer',
-    'LLMs',
-    'React',
-    '.NET',
-    'Python',
-    'TypeScript',
-  ],
+  metadataBase: new URL('https://pradeep-ramola.github.io'),
+  title,
+  description,
   authors: [{ name: 'Pradeep Ramola' }],
-  openGraph: {
-    title: 'Pradeep Ramola - Software Engineer',
-    description: 'Production-minded full-stack engineer focused on applied AI',
-    url: 'https://pradeepramola.com',
-    type: 'website',
-  },
+  openGraph: { title, description, url: '/', type: 'website', images: ['/og.png'] },
+  twitter: { card: 'summary_large_image', images: ['/og.png'] },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = { themeColor: '#ffffff' };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta charSet="utf-8" />
-      </head>
-      <body className={`${inter.className} antialiased`}>
+    <html lang="en">
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
         <Navbar />
-        <main className="min-h-screen">{children}</main>
-        <Footer />
+        <main id="main">{children}</main>
       </body>
     </html>
   );
