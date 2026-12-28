@@ -6,7 +6,7 @@ export default function Hero() {
   return (
     <section className="hero wrap">
       <div className="hero-copy">
-        <h1>Pradeep Ramola builds AI software and fixes the tools it runs on.</h1>
+        <h1>Pradeep Ramola is an agentic AI engineer who fixes the tools he builds on.</h1>
         <div className="hero-side">
           <p>
             Full-stack engineer with four years at NEC Software Solutions and a master’s in computer science at the
