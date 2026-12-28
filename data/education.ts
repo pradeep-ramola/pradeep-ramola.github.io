@@ -17,7 +17,7 @@ export const education: Education[] = [
     field: 'Computer Science',
     startDate: 'August 2025',
     endDate: 'December 2026',
-    gpa: '3.77 / 4.0',
+    gpa: '3.8 / 4.0',
     courses: ['Algorithms', 'Machine Learning', 'Deep Learning', 'Data Intensive Computing'],
   },
   {
