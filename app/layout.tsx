@@ -5,8 +5,8 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import { totalMerged, totalRepos } from '@/data/contributions';
 
-const title = 'Pradeep Ramola, software and AI engineer';
-const description = `Full-stack and AI engineer with ${totalMerged} pull requests merged across ${totalRepos} open source projects, including Azure, VS Code, PyTorch and Adobe repositories.`;
+const title = 'Pradeep Ramola, agentic AI engineer';
+const description = `Agentic AI and full-stack engineer with ${totalMerged} pull requests merged across ${totalRepos} open source projects, including Azure, VS Code, PyTorch and Adobe repositories.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pradeep-ramola.github.io'),

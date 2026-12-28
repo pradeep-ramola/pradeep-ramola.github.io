@@ -6,11 +6,11 @@ export default function Hero() {
   return (
     <section className="hero wrap">
       <div className="hero-copy">
-        <h1>Pradeep Ramola builds AI software and fixes the tools it runs on.</h1>
+        <h1>Pradeep Ramola</h1>
         <div className="hero-side">
           <p>
-            Full-stack engineer with four years at NEC Software Solutions and a master’s in computer science at the
-            University at Buffalo. {totalMerged} of my pull requests are merged across {totalRepos} open source
+            Agentic AI engineer with four years of full-stack work at NEC Software Solutions and a master’s in computer
+            science at the University at Buffalo. {totalMerged} of my pull requests are merged across {totalRepos} open source
             projects, including Azure, VS Code, PyTorch and Adobe repositories.
           </p>
           <div className="actions">
