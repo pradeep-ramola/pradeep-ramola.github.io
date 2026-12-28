@@ -15,7 +15,13 @@ export const experience: Experience[] = [
     position: 'Research Software Engineer, Agentic AI and Data Systems',
     startDate: 'September 2026',
     endDate: 'Present',
-    description: [],
+    description: [
+      'Building an early-warning system for federal research funding that tracks new calls, program changes and shifts in agency priorities, and surfaces only what is worth acting on',
+      'Made every alert traceable, with its source, date and what changed since the last version, so leaders can check it before they act',
+      'Turning the results into a short weekly intelligence brief for university research leaders',
+      'Built interactive dashboards that show how eight UB schools collaborate on research awards, down to the department',
+      'Cleaned six fiscal years of award data, merging duplicate departments and removing double counting so the totals hold up',
+    ],
     technologies: [],
   },
   {
